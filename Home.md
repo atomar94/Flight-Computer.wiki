@@ -46,3 +46,9 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
 ### Notes
 
 If a consumer is slow enough, the producer will update the shared memory with fresh data multiple times before the consumer can read. This means dropped data, but it is also means that we will never run a consumer on *stale* data.
+
+## Radio and Communication
+
+Some data, like flight instrumentation, can get dropped and there's no problem, but some data, like "ignition", "MECO activation", and "separation" must not be dropped.
+
+Communication Consumer acts as a normal consumer but in addition to shared memory it also has a message queue for information that must not be dropped.
