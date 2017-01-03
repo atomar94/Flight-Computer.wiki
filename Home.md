@@ -45,4 +45,4 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
 
 ### Notes
 
-If a consumer is slow enough, the producer will update the shared memory multiple times before the consumer can read. This means dropped data, but it is also means that we will never run a consumer on *old* data.
+If a consumer is slow enough, the producer will update the shared memory with fresh data multiple times before the consumer can read. This means dropped data, but it is also means that we will never run a consumer on *stale* data.
