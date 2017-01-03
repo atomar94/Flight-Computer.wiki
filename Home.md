@@ -35,4 +35,4 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
 
 **State Machine**
 
-![Consumer State Machine](http://imgur.com/a/9ehXi)
+![Consumer State Machine](https://i.imgur.com/FK7BPWi.png)
