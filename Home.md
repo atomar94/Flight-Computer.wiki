@@ -2,7 +2,7 @@
 
 ## Flight System
 
-Single producer, multi-consumer model. Everything in parallel.
+Single producer, multi-consumer model. Everything in parallel. Nice because no thread will move faster than the producer and no thread is slowed down by another thread because they are all independent of each other.
 
 ### Producer
 
@@ -33,3 +33,6 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
             
             //comms() or controls() or log()
 
+**State Machine**
+
+![Consumer State Machine](http://imgur.com/a/9ehXi)
