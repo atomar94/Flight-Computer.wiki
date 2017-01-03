@@ -19,6 +19,10 @@ Responsible for polling flight instrumentation sensors, moving those values into
             c.unlock_shared_mem()
             c.notify()
 
+**State Machine**
+
+![Producer State Machine](https://i.imgur.com/cVxUNHS.png)
+
 ### Consumer
 
 Reads data from shared memory and then operates on it. Controls consumer crunches the meco algorithm. Logging consumer writes to a file, Comms consumer does communication stuff.
