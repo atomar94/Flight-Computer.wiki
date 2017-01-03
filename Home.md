@@ -1,14 +1,12 @@
-# Architecture 
-
-## Flight System
+# Flight System
 
 Single producer, multi-consumer model. Everything in parallel. Nice because no thread will move faster than the producer and no thread is slowed down by another thread because they are all independent of each other.
 
-### Producer
+## Producer
 
 Responsible for polling flight instrumentation sensors, moving those values into memory locations shared between itself and the consumers (one memloc per consumer), and notifying each consumer that new data is available.
 
-**Pseudo code**
+### Pseudo code
 
     sensor_data = get_data()
     
@@ -19,15 +17,19 @@ Responsible for polling flight instrumentation sensors, moving those values into
             c.unlock_shared_mem()
             c.notify()
 
-**State Machine**
+### State Machine
 
 ![Producer State Machine](https://i.imgur.com/cVxUNHS.png)
 
-### Consumer
+### Notes
+
+The notification mechanism is a binary semaphore signifying that data is "fresh" or "stale". The producer will overwrite fresh data.
+
+## Consumer
 
 Reads data from shared memory and then operates on it. Controls consumer crunches the meco algorithm. Logging consumer writes to a file, Comms consumer does communication stuff.
 
-**Pseudo code**
+### Pseudo code
 
     while True:
         if( notified() ):
@@ -40,3 +42,7 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
 **State Machine**
 
 ![Consumer State Machine](https://i.imgur.com/FK7BPWi.png)
+
+### Notes
+
+If a consumer is slow enough, the producer will update the shared memory multiple times before the consumer can read. This means dropped data, but it is also means that we will never run a consumer on *old* data.
