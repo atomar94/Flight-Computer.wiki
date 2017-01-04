@@ -49,8 +49,10 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
 
 If a consumer is slow enough, the producer will update the shared memory with fresh data multiple times before the consumer can read. This means dropped data, but it is also means that we will never run a consumer on *stale* data.
 
-## Radio and Communication
+## Inter=Thread Communication
 
-Some data, like flight instrumentation, can get dropped and there's no problem, but some data, like "ignition", "MECO activation", and "separation" must not be dropped.
+Some data, like flight instrumentation, can get dropped and there's no problem, but some data, like "ignition", "MECO activation", and "fuel valve X actuated" must not be dropped.
 
-Communication Consumer acts as a normal consumer but in addition to shared memory it also has a message queue for information that must not be dropped.
+Enter message queues! These are linked lists where any consumer can push data into the queue and it's respective consumer will read it. No message queue messages are dropped, ever. They take precedent over instrumentation always.
+
+Queues are slower to write to, slower to read from, and consume memory every time another message is pushed. Because of this, only critical data should use these.
