@@ -39,6 +39,9 @@ Like an ordinary Consumer but this one also has a message queue it can read from
                 msg_queue.pop()
                 logic()
 
+                if !msg_queue.is_empty():
+                    self.notify()
+
             else:
                 lock_shared_mem()
                 local_data = shared_mem; //copy data
@@ -46,8 +49,6 @@ Like an ordinary Consumer but this one also has a message queue it can read from
 
                 logic()
 
-            if !msg_queue.is_empty():
-                self.notify()
 
 ### State Machine
 
