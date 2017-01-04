@@ -31,6 +31,24 @@ The notification mechanism is a binary semaphore signifying that data is "fresh"
 
 Like an ordinary Consumer but this one also has a message queue it can read from.
 
+### Psuedo code
+
+    while True:
+        if( notified() ):
+            if !msg_queue.is_empty():
+                msg_queue.pop()
+                logic()
+
+            else:
+                lock_shared_mem()
+                local_data = shared_mem; //copy data
+                unlock_shared_mem()
+
+                logic()
+
+            if !msg_queue.is_empty():
+                self.notify()
+
 ### State Machine
 
 ![Queued Consumer](https://i.imgur.com/lx85I4V.png)
@@ -47,7 +65,7 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
             local_data = shared_mem; //copy data
             unlock_shared_mem()
             
-            //comms() or controls() or log()
+            //logic()
 
 ### State Machine
 
