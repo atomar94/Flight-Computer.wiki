@@ -66,7 +66,11 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
             local_data = shared_mem; //copy data
             unlock_shared_mem()
             
-            //logic()
+            logic()
+            if logic.is_important():
+                radio_queue.enqueue(message);
+                //or
+                log_queue.enqueue(message);
 
 ### State Machine
 
