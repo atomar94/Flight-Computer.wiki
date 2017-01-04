@@ -27,6 +27,14 @@ Responsible for polling flight instrumentation sensors, moving those values into
 
 The notification mechanism is a binary semaphore signifying that data is "fresh" or "stale". The producer will overwrite fresh data if it is moving faster than the consumer.
 
+## Queued Consumer
+
+Like an ordinary Consumer but this one also has a message queue it can read from.
+
+### State Machine
+
+![Queued Consumer](https://i.imgur.com/lx85I4V.png)
+
 ## Consumer
 
 Reads data from shared memory and then operates on it. Controls consumer crunches the meco algorithm. Logging consumer writes to a file, Comms consumer does communication stuff.
@@ -41,7 +49,7 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
             
             //comms() or controls() or log()
 
-**State Machine**
+### State Machine
 
 ![Consumer State Machine](https://i.imgur.com/FK7BPWi.png)
 
