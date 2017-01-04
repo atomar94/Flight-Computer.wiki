@@ -11,4 +11,4 @@ I downloaded the [*.tar.bz2 file here](http://www.boost.org/users/history/versio
 
     sudo tar xvjf /path/of/file
 
-Boost isn't included in the git repo because it's freaking massive.
+Boost isn't included in the git repo because it's like 600 MB+.
