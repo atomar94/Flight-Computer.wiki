@@ -7,4 +7,8 @@ We use boost libraries v1.6.3. Instructions for building with them is [here.](ht
 
 In the makefile there is a flag that points to the installation location of boost libraries. You can change it if you need, but it's recommended you put your boost libraries in /usr/local/boost_1_63_0
 
+I downloaded the [*.tar.bz2 file here](http://www.boost.org/users/history/version_1_63_0.html) and in the terminal navigated to /usr/local/ and ran 
+
+    tar xvjf /path/of/file
+
 Boost isn't included in the git repo because it's freaking massive.
