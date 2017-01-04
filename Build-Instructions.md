@@ -9,6 +9,6 @@ In the makefile there is a flag that points to the installation location of boos
 
 I downloaded the [*.tar.bz2 file here](http://www.boost.org/users/history/version_1_63_0.html) and in the terminal navigated to /usr/local/ and ran 
 
-    tar xvjf /path/of/file
+    sudo tar xvjf /path/of/file
 
 Boost isn't included in the git repo because it's freaking massive.
