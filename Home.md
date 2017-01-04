@@ -29,7 +29,7 @@ The notification mechanism is a binary semaphore signifying that data is "fresh"
 
 ## Queued Consumer
 
-Like an ordinary Consumer but this one also has a message queue it can read from.
+Like an ordinary Consumer but this one also has a message queue it can read from. Has an internal thread-safe queue.
 
 ### Psuedo code
 
@@ -80,7 +80,7 @@ Reads data from shared memory and then operates on it. Controls consumer crunche
 
 If a consumer is slow enough, the producer will update the shared memory with fresh data multiple times before the consumer can read. This means dropped data, but it is also means that we will never run a consumer on *stale* data.
 
-## Inter=Thread Communication
+## Inter-Thread Communication
 
 Some data, like flight instrumentation, can get dropped and there's no problem, but some data, like "ignition", "MECO activation", and "fuel valve X actuated" must not be dropped.
 
