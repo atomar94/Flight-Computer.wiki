@@ -23,7 +23,7 @@ Responsible for polling flight instrumentation sensors, moving those values into
 
 ### Notes
 
-The notification mechanism is a binary semaphore signifying that data is "fresh" or "stale". The producer will overwrite fresh data.
+The notification mechanism is a binary semaphore signifying that data is "fresh" or "stale". The producer will overwrite fresh data if it is moving faster than the consumer.
 
 ## Consumer
 
