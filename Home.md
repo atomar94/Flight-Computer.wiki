@@ -1,6 +1,8 @@
-# Flight System
+# Flight Computer
 
 Single producer, multi-consumer model. Everything in parallel. Nice because no thread will move faster than the producer and no thread is slowed down by another thread because they are all independent of each other.
+
+![System Architecture](https://i.imgur.com/aTOdGDo.png)
 
 ## Producer
 
