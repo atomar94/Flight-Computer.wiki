@@ -6,8 +6,6 @@ To send messages to the fueling controller the **to** field must always be "fuel
 
 returns a http msg of all the valves that this computer is connected to.
 
-example:
-
     to: fueling
     dest: <ignored>
     payload: get-all
@@ -26,7 +24,15 @@ Is a valve open?
     dest: valve_name
     payload: open
 
+#### command
 
+Execute a predefined macro from the Fuel Controller.
+
+    to: fueling
+    dest: controller
+    payload: command <cmd-name>
+
+<cmd-name> can be "vent-tank", or other things we haven't defined yet.
 
 
 
